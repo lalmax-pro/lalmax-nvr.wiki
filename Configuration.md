@@ -43,7 +43,9 @@
 lalmax-nvr -config config/lalmax-nvr.yaml
 lalmax-nvr -version
 lalmax-nvr health --config config/lalmax-nvr.yaml
-lalmax-nvr init --password 'replace-me' --config config/lalmax-nvr.yaml --data-dir /var/lib/lalmax-nvr
+# 首次初始化，按终端提示输入密码
+mkdir -p config
+lalmax-nvr init --config config/lalmax-nvr.yaml --data-dir /var/lib/lalmax-nvr
 lalmax-nvr hash-password 'replace-me'
 lalmax-nvr encrypt-config --config config/lalmax-nvr.yaml
 ```
@@ -289,7 +291,7 @@ GB28181 是设备 REGISTER、平台 INVITE、设备推 PS/RTP，不是 NVR 拉�
 
 `jt808` 默认关闭。主要字段为 `port=808`、`media_ip`、`auth_code`、`media_tcp_port=1078`、`media_udp_port=1078`、`transport=tcp`、`timeout=3s` 及可选 FTP 覆盖。
 
-JT1078 媒体监听位于生成的 lalmax 配置的 `jt1078_config`，embedded 默认 TCP/UDP `:1078`。流名为 `{sim}_{channel}`，发布受精确白名单或 JT808 授权控制。联调覆盖见[验收记录](https://github.com/lalmax-pro/lalmax-nvr/blob/main/docs/zh/jtt-interoperability.md)，不代表全部真机兼容；详细字段见[完整示例](https://github.com/lalmax-pro/lalmax-nvr/blob/main/config/config.example.yaml)。
+JT1078 媒体监听位于生成的 lalmax 配置的 `jt1078_config`，embedded 默认 TCP/UDP `:1078`。流名为 `{sim}_{channel}`，发布受精确白名单或 JT808 授权控制。联调覆盖见[验收记录](JT-Interoperability)，不代表全部真机兼容；详细字段见[完整示例](https://github.com/lalmax-pro/lalmax-nvr/blob/main/config/config.example.yaml)。
 
 ## 8. 集成模块
 
